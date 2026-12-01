@@ -245,8 +245,8 @@ public class StageEntity : MonoBehaviour
 
     public Vector3 velocity
     {
-        get => rb.velocity;
-        set => rb.velocity = value;
+        get => rb.linearVelocity;
+        set => rb.linearVelocity = value;
     }
     #endregion
 
@@ -259,7 +259,6 @@ public class StageEntity : MonoBehaviour
     protected Stage stageManager => Stage.Instance;
     protected Rigidbody rb => GetComponent<Rigidbody>();
     protected CapsuleCollider col => GetComponent<CapsuleCollider>();
-    protected int id => GetInstanceID();
     protected EntitySettings settings => _settings;
 
     // ==== Serialized Fields =================================== ))
@@ -302,7 +301,7 @@ public class StageEntity : MonoBehaviour
 
         // Draw the current velocity
         Gizmos.color = Color.yellow;
-        Gizmos.DrawLine(entityPos, entityPos + rb.velocity);
+        Gizmos.DrawLine(entityPos, entityPos + rb.linearVelocity);
     }
     #endregion
 

@@ -2,9 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Darklight.UnityExt.Editor;
-using Darklight.UnityExt.FMODExt;
-using FMOD.Studio;
-using FMODUnity;
 using NaughtyAttributes;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -29,11 +26,6 @@ public class PlaneEntity : StageEntity
     [Header("Movement")]
     [SerializeField, ShowOnly] float _currSpeedPercentage = 0f;
 
-    [Header("Audio")]
-    [SerializeField] EventReference _humEvent;
-    private EventInstance _humInstance;
-
-
     [Header("Contrails")]
     [SerializeField] float _contrailWingspan;
 
@@ -47,11 +39,6 @@ public class PlaneEntity : StageEntity
         if (Application.isPlaying)
         {
             if (_input == null) ActivateAutopilot();
-
-            // Create the hum sound event instance
-            _humInstance = FMODUnity.RuntimeManager.CreateInstance(_humEvent);
-            _humInstance.setParameterByName("PlaneSpeed", 0f);
-            _humInstance.start();
 
             ParticleSystem burstParticles = VFX_Manager.Instance.cloudBurstParticles;
             VFX_ParticleSystemHandler burstHandler = VFX_Manager.CreateParticleSystemHandler(burstParticles);
@@ -67,11 +54,7 @@ public class PlaneEntity : StageEntity
 
     public void Update()
     {
-        if (_humInstance.isValid())
-        {
-            _humInstance.set3DAttributes(RuntimeUtils.To3DAttributes(transform));
-            _humInstance.setParameterByName("PlaneSpeed", GetSpeedPercentage());
-        }
+
     }
 
     public override void OnDrawGizmos()
